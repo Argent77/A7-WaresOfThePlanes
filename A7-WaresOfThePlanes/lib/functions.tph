@@ -445,21 +445,16 @@ BEGIN
     OUTER_SET visible_only = (visible_only < 0 && is_spell) || (visible_only > 0)
     OUTER_SET min_slot = (type * 1000) + (level * 100) + is_spell
     OUTER_SET max_slot = (type * 1000) + (level * 100) + (visible_only ? 49 : 99)
-    OUTER_PATCH ~~ BEGIN
-      FOR (id = min_slot; id <= max_slot; ++id) BEGIN
-        // mark as "unoccupied" only if both IDS entry and associated SPL resref don't exist
-        LOOKUP_IDS_SYMBOL_OF_INT label ~spell~ id
-        PATCH_IF (IS_AN_INT ~label~ && label == id) BEGIN
-          PATCH_IF (id < 10) BEGIN
-            SPRINT spl_resref ~%spl_prefix%%level%0%id%~
-          END ELSE BEGIN
-            SPRINT spl_resref ~%spl_prefix%%level%%id%~
-          END
-          PATCH_IF (NOT FILE_EXISTS_IN_GAME ~%spl_resref%.SPL~) BEGIN
-            SET slot = id
-            SET id = max_slot + 1
-          END
-        END
+    OUTER_FOR (id = min_slot; id <= max_slot; ++id) BEGIN
+      OUTER_SET slot_idx = id MODULO 100
+      ACTION_IF (slot_idx < 10) BEGIN
+        OUTER_SPRINT spl_resref ~%spl_prefix%%level%0%slot_idx%~
+      END ELSE BEGIN
+        OUTER_SPRINT spl_resref ~%spl_prefix%%level%%slot_idx%~
+      END
+      ACTION_IF (NOT FILE_EXISTS_IN_GAME ~%spl_resref%.SPL~) BEGIN
+        OUTER_SET slot = id
+        OUTER_SET id = max_slot + 1
       END
     END
   END
