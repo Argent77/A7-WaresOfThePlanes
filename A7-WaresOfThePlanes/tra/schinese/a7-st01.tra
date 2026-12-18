@@ -1,0 +1,54 @@
+// Lifeless Companion +2
+
+// @0 = ~~  // #6351
+@1 = ~无生命伙伴+2~ // #6731
+@11 = ~这把法杖的握柄看起来很普通，顶端安装的骷髅却显得独一无二。它曾是夜骨之地主人罗萨的仆从。那时，它遇到了另一个拥有奇特骂人本领的骷髅，那个骷髅不停地辱骂自己的骷髅同伴，有时也辱骂主人——只要主人听不见。其中一些咒骂令人印象深刻，因此，只要下令，法杖顶端的骷髅就会复述它们，使所有听得见的活物放下戒备并陷入暴怒。
+
+数据资料：
+
+充能能力：
+–连篇咒骂，每日三次
+  效果：狂暴，防御等级、豁免检定、攻击检定和伤害检定-2（法杖豁免检定-2，成功则无效）
+  影响范围：15呎半径内所有未失聪的敌对类人生物或巨人类人生物
+  持续时间：1回合
+
+零级命中值：+2
+伤害力：1d6+2（钝击）
+使用速度：2
+武器特长类别：手杖
+使用类别：双手
+需求：
+力量5
+
+重量：3~
+
+@20 = ~连篇咒骂~
+@21 = ~暴怒~
+
+// Notes to translators:
+// The mod installs language-specific sound clips for the taunt ability.
+// They are based on the PST sound clips of Morte's taunts but may be modified by a sound editor (e.g. pitch or tempo)
+// and should be encoded in the Ogg Vorbis file format.
+// The file are expected in %MOD_FOLDER%/tra/%LANGUAGE%/wav
+// English sound clips are used if language-specific files are not available.
+// Mapping of PST to this mod's sound clip filenames:
+// MRT314B.WAV => a7-st01a.wav
+// MRT315.WAV  => a7-st01b.wav
+// MRT316.WAV  => a7-st01c.wav
+// MRT317.WAV  => a7-st01d.wav
+// MRT318.WAV  => a7-st01e.wav
+// MRT319.WAV  => a7-st01f.wav
+// MRT320.WAV  => a7-st01g.wav
+// MRT321.WAV  => a7-st01h.wav
+// MRT322.WAV  => a7-st01i.wav
+// MRT324.WAV  => a7-st01j.wav
+// MRT325.WAV  => a7-st01k.wav
+// MRT326.WAV  => a7-st01l.wav
+// MRT327.WAV  => a7-st01m.wav
+// MRT328.WAV  => a7-st01n.wav
+// MRT329.WAV  => a7-st01o.wav
+// MRT330.WAV  => a7-st01p.wav
+// MRT331.WAV  => a7-st01q.wav
+// MRT332.WAV  => a7-st01r.wav
+// MRT334.WAV  => a7-st01s.wav
+// MRT335D.WAV => a7-st01t.wav
